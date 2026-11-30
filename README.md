@@ -8,4 +8,4 @@ Matrix.js
 
 justmatrixplz.html
 
-- A very simple html document thats sole purpose is to load matrix.js
+- A very simple html document thats sole purpose is to load temp.js

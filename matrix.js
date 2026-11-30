@@ -28,51 +28,55 @@ const dpr = window.devicePixelRatio || 1;
 
 const root = document.documentElement;
 
-//text: draws text. (selected at line 88-94
-//square: draws squares
-//circle: draws circles
-const TYPE = "square";
+const config = {
+    //1: draws text. (selected at line 88-94
+    //2: draws squares
+    //3: draws circles
+    drawType: 2,
 
-const INITIAL_SWEEP = false;
+    initialSweep: true,
 
-//controls the DELAY so lower faster, higher slower
-const SPEED = 50;
+    //controls the DELAY so lower faster, higher slower
+    speed: 50,
 
-//If false there is a 50/50 to fill an item as transparent
-//This toggles that
-const IS_SOLID_LINES = true;
+    //If false there is a 50/50 to fill an item as transparent
+    //This toggles that
+    isSolidLines: false,
 
-const DRAW_SIZE = 15;
-//segmentSize: This is basically the box designated to each thing draw. The bigger it is the more space there is between things. If its less than DRAW_SIZE then there will be an overlap
-var segmentSize = 36;
-//if true randomly draws new characters slightly to the right or left
-//if false then you clearly have ocd (and are a sane person)
-const RANDOM_SEG_OFFSET = false;
-const SEG_OFFSET_MIN = -1;
-const SEG_OFFSET_MAX = 1;
+    drawSize: 30,
+    //config.segmentSize: This is basically the box designated to each thing draw. The bigger it is the more space there is between things. If its less than config.drawSize then there will be an overlap
+    segmentSize: 30,
 
-//If you want randomized font size
-//(Set to the save value if you don't want random
-const MIN_FONT_SIZE = 30;
-const MAX_FONT_SIZE = 30;
+    //if true randomly draws new characters slightly to the right or left
+    //if false then you clearly have ocd (and are a sane person)
+    randomSegOffset: false,
+    segOffsetMin: -1,
+    segOffsetMax: 1,
 
-const FONT = "\"Silkscreen\", monospace";
+    //If you want randomized config.font size
+    //(Set to the save value if you don't want random
+    minFontSize: 30,
+    maxFontSize: 30,
+    
+    font: "\"Silkscreen\", monospace",
 
-//color picker. Both support custom colors. HOWEVER, fillColor supports any color format but backgroundColor NEEEEEDS rgba format           (fillColor also supports css colors. like "purple")
-//                                                                                                (because of opacity things :)
-//If you set backgroundColor to an unsupported value it will default to black
-var fillColor = "blue";
-var backgroundColor = "black";
-//flashColor: when site first loads this color will "flash" or appear as the background then fade
-//to disable simply set to the same as background color
-var flashColor = "blue";
-
-//===============================da code===============================//
-if (colorList[colorList.indexOf(flashColor) + 1] !== "blue") {
-    flashColor = colorList[colorList.indexOf(flashColor) + 1];
+    //color picker. Both support custom colors. HOWEVER, config.fillColor supports any color format but config.backgroundColor NEEEEEDS rgba format           (config.fillColor also supports css colors. like "purple")
+    //                                                                                                (because of opacity things :)
+    //If you set config.backgroundColor to an unsupported value it will default to black
+    fillColor: "blue",
+    backgroundColor: "black",
+    //config.flashColor: when site first loads this color will "flash" or appear as the background then fade
+    //to disable simply set to the same as background color
+    flashColor: "blue",
 }
 
-root.style.background = flashColor;
+//===============================da code===============================//
+
+if (colorList[colorList.indexOf(config.flashColor) + 1] !== "blue") {
+    config.flashColor = colorList[colorList.indexOf(config.flashColor) + 1];
+}
+
+root.style.background = config.flashColor;
 
 window.addEventListener('resize', resize);
 
@@ -80,98 +84,104 @@ window.addEventListener('resize', resize);
 var columns = 0;
 var drops = [];
 
+var xPad = 0;
+
 function resize() {
     canvas.width = window.innerWidth * dpr;
     canvas.height = window.innerHeight * dpr;
     canvas.style.width = `${window.innerWidth}px`;
     canvas.style.height = `${window.innerHeight}px`;
-    columns = Math.ceil(canvas.width / segmentSize);
-    if (INITIAL_SWEEP === true) {
+    columns = Math.ceil(window.innerWidth / config.segmentSize);
+    xPad = (window.innerWidth - columns * config.segmentSize) / 2;
+    if (config.initialSweep === true) {
         while (drops.length < columns) drops.push(0);
     } else {
         while (drops.length < columns) drops.push(-Math.floor(Math.random() * 30));
     }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+resize();
+
+var letters = "";
+function setupText() {
+    if (config.drawType === 1) {
+        letters = 'ﾊßå∑…¬˚∆∂øˆ˙ø∑∫´˜≈ªº¡ºª™˙∂uibcπøˆ≤≥µß˜å';
+        //letters = "ABCDEFGHIJKLMNOPQRSTUVabcdefghijklmnopqrstuv~`!@#$%^&*()_-+={[}]|:;<,>.?/123456789"
+        //letters = '01'
+        //letters = '  ..ﾜ'
+        letters = [...letters];
+    }
 }
 
-if (TYPE === "text") {
-    //var letters = 'ﾊ';
-    var letters = 'ABCDEFGHIJKLMNOPQRSTUVabcdefghijklmnopqrstuv~`!@#$%^&*()_-+={[}]|:;<,>.?/123456789'
-    //var letters = '01'
-    //var letters = '  ..ﾜ'
-    letters = [...letters];
-}
-
-resize()
+setupText();
 
 // Setting up the draw function
-if (colorList[colorList.indexOf(fillColor) + 1] !== "blue") {
-    fillColor = colorList[colorList.indexOf(fillColor) + 1];
+if (colorList[colorList.indexOf(config.fillColor) + 1] !== "blue") {
+    config.fillColor = colorList[colorList.indexOf(config.fillColor) + 1];
 }
 
-if (colorList[colorList.indexOf(backgroundColor) + 1] !== "blue") {
-    backgroundColor = colorList[colorList.indexOf(backgroundColor) + 1];
+if (colorList[colorList.indexOf(config.backgroundColor) + 1] !== "blue") {
+    config.backgroundColor = colorList[colorList.indexOf(config.backgroundColor) + 1];
 }
 
 function draw() {
-    if (backgroundColor.charAt(3) === 'a') {
-        ctx.fillStyle = backgroundColor.slice(0, backgroundColor.length - 2) + "0.045)";
+    if (config.backgroundColor.charAt(3) === 'a') {
+        ctx.fillStyle = config.backgroundColor.slice(0, config.backgroundColor.length - 2) + "0.045)";
     } else {
         ctx.fillStyle = 'rgba(0, 0, 0, 0.045)';
     }
 
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
 
     for (let i = 0; i < drops.length; i++) {
-        let randomSize = Math.floor(Math.random() * (MAX_FONT_SIZE - MIN_FONT_SIZE + 1)) + MIN_FONT_SIZE;
+        let randomSize = Math.floor(Math.random() * (config.maxFontSize - config.minFontSize + 1)) + config.minFontSize;
 
-        ctx.font= randomSize + FONT;
+        ctx.font = randomSize + "px " + config.font;
 
-        if (IS_SOLID_LINES === false) {
+        if (config.isSolidLines === false) {
             if (Math.floor(Math.random() * (2)) !== 1) {
                 ctx.fillStyle = 'rgba(0, 0, 0, 0)';
             } else {
-                ctx.fillStyle = fillColor;
+                ctx.fillStyle = config.fillColor;
             }
         } else {
-            ctx.fillStyle = fillColor;
+            ctx.fillStyle = config.fillColor;
         }
 
-        var offset = (segmentSize - DRAW_SIZE) / 2;
+        var offset = (config.segmentSize - config.drawSize) / 2;
 
-        if (RANDOM_SEG_OFFSET === true) {
-            var xSegmentSize = segmentSize + (Math.random() * (SEG_OFFSET_MAX - SEG_OFFSET_MIN) + SEG_OFFSET_MAX);
+        if (config.randomSegOffset === true) {
+            var xSegmentSize = config.segmentSize + (Math.random() * (config.segOffsetMax - config.segOffsetMin) + config.segOffsetMax);
         } else {
-            xSegmentSize = segmentSize;
+            xSegmentSize = config.segmentSize;
         }
 
-        if (TYPE === "text") {
-            if (Math.floor(Math.random() * (900000)) === 1) {
-                text = '😁';
+        if (config.drawType === 1) {
+            if (Math.floor(Math.random() * (90000)) === 1) {
+                var text = '😁';
                 //if your lucky
             } else {
                 var text = letters[Math.floor(Math.random() * letters.length)];
             }
-            ctx.fillText(text, i * xSegmentSize, drops[i] * segmentSize);
+            ctx.fillText(text, xPad + i * xSegmentSize, drops[i] * config.segmentSize);
 
-        } else if (TYPE === "circle") {
+        } else if (config.drawType === 3) {
             ctx.beginPath();
-            ctx.arc(i * xSegmentSize + offset, drops[i] * segmentSize + offset, DRAW_SIZE / 2, 0, 2 * Math.PI);
+            ctx.arc(xPad + i * xSegmentSize + offset, drops[i] * config.segmentSize + offset, config.drawSize / 2, 0, 2 * Math.PI);
             ctx.fill();
         } else {
-            ctx.fillRect(i * xSegmentSize + offset, drops[i] * segmentSize + offset, DRAW_SIZE, DRAW_SIZE);
+            ctx.fillRect(xPad + i * xSegmentSize + offset, drops[i] * config.segmentSize + offset, config.drawSize, config.drawSize);
         }
 
         drops[i]++;
-        if (drops[i] * segmentSize > canvas.height && Math.random() > 0.95) {
+        if (drops[i] * config.segmentSize > window.innerHeight && Math.random() > 0.95) {
             drops[i] = 0;
         }
     }
 }
 
 // Loop the animation
-setInterval(draw, SPEED);
-
-
+setInterval(draw, config.speed);
 
 
 //  :D
