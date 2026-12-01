@@ -18,16 +18,64 @@
 <body id="bg">
   <canvas width="2516" height="1255"></canvas>
   <div class="card">
-    <button id="drawType" onclick="drawTypeButton()">js error</button>
-    <button id="initialSweep" onclick="initialSweepButton()">js error</button>
-    <button class="no-highlight">Speed <span class="altText" style="color: rgba(255, 255, 255, 0.4)">(Smaller, faster)</span>:<input type="number" inputmode="numeric" pattern="[0-9]*" id="speedInput"></button>
-    <button id="solidLines" onclick="solidLinesButton()">js error</button>
-    <button class="no-highlight">Draw Size:<input type="number" inputmode="numeric" pattern="[0-9]*" id="drawSizeInput"></button>
-    <button class="no-highlight">Segment Size:<input type="number" inputmode="numeric" pattern="[0-9]*" id="segSizeInput"></button>
-    <button class="no-highlight">Min Font Size:<input type="number" inputmode="numeric" pattern="[0-9]*" id="minFontSizeInput"></button>
-    <button class="no-highlight">Max Font Size:<input type="number" inputmode="numeric" pattern="[0-9]*" id="maxFontSizeInput"></button>
-    <button class="no-highlight">Draw Color <span class="altText" style="color: rgba(255, 255, 255, 0.4)">(Any valid format)</span>:<input type="text" id="colorInput"></button>
-    <button class="no-highlight">Background Color <span class="altText" style="color: rgba(255, 255, 255, 0.4)">(rgba format)</span>:<input type="text" id="backgroundColorInput"></button>
+
+    <h1>Customize the Matrix</h1>
+
+    <div class="option-holder-hover" onclick="initialSweepButton()">
+      <p>Initial Sweep: </p>
+      <p id="initialSweep">js error</p>
+    </div>
+
+    <div class="option-holder-hover" onclick="drawTypeButton()">
+      <p>Draw Type: </p>
+      <p id="drawType">js error</p>
+    </div>
+
+    <div class="option-holder-hover" onclick="solidLinesButton()">
+      <p>Solid Lines: </p>
+      <p id="solidLines">js error</p>
+    </div>
+
+    <div class="option-holder">
+      <p>Speed<span class="altText" style="color: rgba(255, 255, 255, 0.4)">(Smaller, faster)</span>:</p>
+      <input type="number" inputmode="numeric" pattern="[0-9]*" id="speedInput">
+    </div>
+
+    <div class="option-holder">
+      <p>Draw Size:</p>
+      <input type="number" inputmode="numeric" pattern="[0-9]*" id="drawSizeInput">
+    </div>
+
+    <div class="option-holder">
+      <p>Segment Size: </p>
+      <input type="number" inputmode="numeric" pattern="[0-9]*" id="segSizeInput">
+    </div>
+
+    <div class="option-holder">
+      <p>Minimum Font Size: </p>
+      <input type="number" inputmode="numeric" pattern="[0-9]*" id="minFontSizeInput">
+    </div>
+
+    <div class="option-holder">
+      <p>Maximum Font Size: </p>
+      <input type="number" inputmode="numeric" pattern="[0-9]*" id="maxFontSizeInput">
+    </div>
+
+    <div class="option-holder">
+      <p>Draw Color <span class="altText" style="color: rgba(255, 255, 255, 0.4)">(Any valid format)</span>:</p>
+      <input type="text" id="colorInput">
+    </div>
+
+    <div class="option-holder">
+      <p>Background Color <span class="altText" style="color: rgba(255, 255, 255, 0.4)">(RGBA format)</span>:</p>
+      <input type="text" id="backgroundColorInput">
+    </div>
+
+
+    <div id="cardHeader">
+      <a href="https://acrobytes.net/" class="smol-btn"><< Back</a>
+    </div>
+
   </div>
   <script src="customizableMatrix.js"></script>
 </body>

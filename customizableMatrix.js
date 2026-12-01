@@ -82,11 +82,11 @@ if (speedInput) {
             speedInput.value = config.speed;
         } else {
             config.speed = n;
+            clearInterval(timer);
+            timer = setInterval(draw, config.speed);
+            setButtons();
+            restartMatrix();
         }
-        clearInterval(timer);
-        timer = setInterval(draw, config.speed);
-        setButtons();
-        restartMatrix();
     })
 }
 
@@ -101,9 +101,9 @@ if (drawSizeInput) {
             drawSizeInput.value = config.drawSize;
         } else {
             config.drawSize = n;
+            setButtons();
+            restartMatrix();
         }
-        setButtons();
-        restartMatrix();
     })
 }
 
@@ -118,9 +118,9 @@ if (segSizeInput) {
             segSizeInput.value = config.segmentSize;
         } else {
             config.segmentSize = n;
+            setButtons();
+            restartMatrix();
         }
-        setButtons();
-        restartMatrix();
     })
 }
 
@@ -135,9 +135,9 @@ if (minFontSizeInput) {
             minFontSizeInput.value = config.minFontSize;
         } else {
             config.minFontSize = n;
+            setButtons();
+            restartMatrix();
         }
-        setButtons();
-        restartMatrix();
     })
 }
 
@@ -153,9 +153,9 @@ if (maxFontSizeInput) {
             maxFontSizeInput.value = config.maxFontSize;
         } else {
             config.maxFontSize = n;
+            setButtons();
+            restartMatrix();
         }
-        setButtons();
-        restartMatrix();
     })
 }
 
@@ -166,9 +166,9 @@ if (colorInput) {
             colorInput.value = config.color;
         } else {
             config.color = colorInput.value;
+            setButtons();
+            restartMatrix();
         }
-        setButtons();
-        restartMatrix();
     })
 }
 
@@ -179,9 +179,9 @@ if (backgroundColorInput) {
             backgroundColorInput.value = config.backgroundColor;
         } else {
             config.backgroundColor = backgroundColorInput.value;
+            setButtons();
+            restartMatrix();
         }
-        setButtons();
-        restartMatrix();
     })
 }
 
@@ -237,30 +237,30 @@ function setButtons() {
         }
         switch (config.drawType) {
             case 1:
-                drawTypeButton.innerHTML = 'Draw Type: <span class="altText">Text</span>';
+                drawTypeButton.innerHTML = '<span class="altText">Text</span>';
                 break;
             case 2:
-                drawTypeButton.innerHTML = 'Draw Type: <span class="altText">Square</span>';
+                drawTypeButton.innerHTML = '<span class="altText">Square</span>';
                 break;
             case 3:
-                drawTypeButton.innerHTML = 'Draw Type: <span class="altText">Circles</span>';
+                drawTypeButton.innerHTML = '<span class="altText">Circles</span>';
                 break;
         }
     }
 
     if (initialSweepButton) {
         if (config.initialSweep === true) {
-            initialSweepButton.innerHTML = 'Initial Sweep: ' + '<span class="altText">' + config.initialSweep + '</span>';
+            initialSweepButton.innerHTML = '<span class="altText">' + 'Yes' + '</span>';
         } else {
-            initialSweepButton.innerHTML = 'Initial Sweep: ' + '<span class="altText" style="color: rgb(255, 9, 0)">' + config.initialSweep + '</span>';
+            initialSweepButton.innerHTML = '<span class="altText" style="color: rgb(255, 9, 0)">' + 'No' + '</span>';
         }
     }
 
     if (solidLinesButton) {
         if (config.isSolidLines === true) {
-            solidLinesButton.innerHTML = 'Sold lines: ' + '<span class="altText">' + config.isSolidLines + '</span>';
+            solidLinesButton.innerHTML = '<span class="altText">' + 'Yes' + '</span>';
         } else {
-            solidLinesButton.innerHTML = 'Sold lines: ' + '<span class="altText" style ="color: rgb(255, 9, 0)">' + config.isSolidLines + '</span>';
+            solidLinesButton.innerHTML = '<span class="altText" style ="color: rgb(255, 9, 0)">' + 'No' + '</span>';
         }
     }
 
