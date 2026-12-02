@@ -11,18 +11,14 @@ matrix.js
 
 - A highly customizable falling matrix script
 
-justmatrixplz.html
-
-- A very simple HTML document that's sole purpose is to load temp.js
-- https://acrobytes.net/justmatrixplz
-
 matrix.html
 
 - A site with UI config settings for the matrix
+- Press 'H' to toggle config UI
 - https://acrobytes.net/matrix
 
-customizablematrix.js
+controls.js
 
-- matrix.js + code to power matrix.html
+- The code that powers the buttons on matrix.html
 
 ---

@@ -17,9 +17,13 @@
 </head>
 <body id="bg">
   <canvas width="2516" height="1255"></canvas>
-  <div class="card">
+  <div id="alert">
+    <p>Press key 'H' to unhide</p>
+  </div>
+  <div id="card">
 
     <h1>Customize the Matrix</h1>
+    <p class="hint">Press 'H' to toggle UI</p>
 
     <div class="option-holder-hover" onclick="initialSweepButton()">
       <p>Initial Sweep: </p>
@@ -37,7 +41,7 @@
     </div>
 
     <div class="option-holder">
-      <p>Speed<span class="altText" style="color: rgba(255, 255, 255, 0.4)">(Smaller, faster)</span>:</p>
+      <p>Speed<span class="hint">(Smaller, faster)</span>:</p>
       <input type="number" inputmode="numeric" pattern="[0-9]*" id="speedInput">
     </div>
 
@@ -62,21 +66,22 @@
     </div>
 
     <div class="option-holder">
-      <p>Draw Color <span class="altText" style="color: rgba(255, 255, 255, 0.4)">(Any valid format)</span>:</p>
+      <p>Draw Color <span class="hint">(Any valid format)</span>:</p>
       <input type="text" id="colorInput">
     </div>
 
     <div class="option-holder">
-      <p>Background Color <span class="altText" style="color: rgba(255, 255, 255, 0.4)">(RGBA format)</span>:</p>
+      <p>Background Color <span class="hint">(Any valid format)</span>:</p>
       <input type="text" id="backgroundColorInput">
     </div>
 
 
-    <div id="cardHeader">
-      <a href="https://acrobytes.net/" class="smol-btn"><< Back</a>
+    <div id="cardFooter">
+      <a href="index.html" class="smol-btn"><< Back <span class="hint">(Settings apply across pages)</span></a>
     </div>
 
   </div>
-  <script src="customizableMatrix.js"></script>
+  <script src="matrix.js"></script>
+  <script src="controls.js"></script>
 </body>
 </html>
