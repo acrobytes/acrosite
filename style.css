@@ -81,6 +81,10 @@ body {
   animation: fadeUp 0.7s ease 0.2s forwards;
 }
 
+#card:hover {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
 #cardFooter {
   display: flex;
   flex-direction: row;
@@ -109,7 +113,7 @@ body {
   margin-bottom: 4px;
 }
 .avatar:hover {
-  border: 2px solid rgba(255, 255, 255, 1);
+  border: 2px solid rgba(255, 255, 255, 0.45);
   width: 100px;
   height: 100px;
 }
@@ -263,6 +267,7 @@ canvas{
 
 .option-holder:hover {
   box-shadow: 0 0 400px rgba(78, 85, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.45);
 }
 
 .option-holder-hover:hover {
