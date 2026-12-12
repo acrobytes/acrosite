@@ -138,9 +138,9 @@ h1 {
 
 .links {
   display: flex;
-
   gap: 12px;
   margin-top: 8px;
+  text-align: center;
 }
 
 .btn {
@@ -228,8 +228,6 @@ input {
   font-size: 0.875rem;
   font-family: 'JetBrains Mono', monospace;
   color: rgb(0, 255, 9);
-  display: inline-flex;
-  align-items: center;
   margin-left: 0.4em;
   color: rgba(255, 255, 255, 0.4);
 }
@@ -263,6 +261,7 @@ canvas{
   width: 100%;
   display: flex;
   justify-content: space-between;
+  align-items: center;
 }
 
 .option-holder:hover {
@@ -283,9 +282,6 @@ p {
   font-family: 'Silkscreen', monospace;
   font-weight: 500;
   font-size: 0.875rem;
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
 }
 
 .footer {
@@ -306,4 +302,13 @@ p {
 .footer:hover {
   border: 1px solid rgba(255, 255, 255, 0.4);
   cursor: url("cursor-click.png"),auto;
+}
+
+hr {
+  width: 100%;
+}
+
+a {
+  display: block;
+  text-align: center;
 }

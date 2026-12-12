@@ -154,8 +154,6 @@ function draw() {
     for (let i = 0; i < drops.length; i++) {
         let randomSize = Math.floor(Math.random() * (config.maxFontSize - config.minFontSize + 1)) + config.minFontSize;
 
-        ctx.font = randomSize + "px " + config.font;
-
         if (config.isSolidLines === false) {
             if (Math.floor(Math.random() * (2)) === 1) {
                 ctx.fillStyle = 'rgba(0, 0, 0, 0)';
@@ -174,7 +172,8 @@ function draw() {
             xSegmentSize = config.segmentSize;
         }
 
-        if (config.drawType === 1) {
+        if (config.drawType === 1) { //TEXT
+            ctx.font = randomSize + "px " + config.font;
             if (Math.floor(Math.random() * (90000)) === 1) {
                 var text = '😁';
                 //if your lucky
@@ -183,11 +182,11 @@ function draw() {
             }
             ctx.fillText(text, xPad + i * xSegmentSize, drops[i] * config.segmentSize);
 
-        } else if (config.drawType === 3) {
+        } else if (config.drawType === 3) { //CIRCLES
             ctx.beginPath();
             ctx.arc(xPad + i * xSegmentSize + offset, drops[i] * config.segmentSize + offset, config.drawSize / 2, 0, 2 * Math.PI);
             ctx.fill();
-        } else {
+        } else { //SQUARES
             ctx.fillRect(xPad + i * xSegmentSize + offset, drops[i] * config.segmentSize + offset, config.drawSize, config.drawSize);
         }
 
