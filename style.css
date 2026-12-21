@@ -95,6 +95,7 @@ body {
   position: fixed;
   visibility: hidden;
   box-shadow: 0 0 400px rgba(0, 0, 0, 0.8);
+  background-color: black;
 }
 
 @keyframes fadeUp {

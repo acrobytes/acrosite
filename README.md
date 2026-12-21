@@ -21,4 +21,12 @@ controls.js
 
 - The code that powers the buttons on matrix.html
 
+canvas.html
+
+- A site with a simple canvas. Right click to draw. SPACE to toggle between eraser and pen. R to clear canvas.
+
+canvas.js
+
+- the script that powers canvas.html
+
 ---

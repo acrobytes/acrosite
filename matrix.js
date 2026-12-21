@@ -1,18 +1,10 @@
 //----------------------------------------------------------------------------------------//
 //
-//https://acrobytes.net/customizablematrix.js
+//https://acrobytes.net/matrix.js
 //
-//================================WELCOME TO THE (customizable) MATRIX=================================
-//Do you want just the matrix?
-//https://acrobytes.net/justmatrixplz.html
+//================================WELCOME TO THE MATRIX=================================
 //
-//Feel free to steal, modify, monetize, damage, corrupt, plagiarise, or explode this code
-//(yk cause i did the same for *some* of it)
-//
-//CREDIT
-//https://porkbun.com/buniverse.html
-//THANK YOU FOR THIS W CODE
-//HEAVILY modified by me Acrobytes of course
+//CREDIT: Acrobytes, Porkbun (porkbun.com)
 //----------------------------------------------------------------------------------------//
 
 
@@ -32,6 +24,8 @@ const config = {
     drawType: 2,
 
     initialSweep: true,
+
+    scanlines: true,
 
     //controls the DELAY so lower faster, higher slower
     speed: 50,
@@ -191,8 +185,14 @@ function draw() {
         }
 
         drops[i]++;
-        if (drops[i] * config.segmentSize > window.innerHeight && Math.random() > 0.95) {
-            drops[i] = 0;
+        if (config.scanlines === false) {
+            if (drops[i] * config.segmentSize > window.innerHeight && Math.random() > 0.95) {
+                drops[i] = 0;
+            }
+        } else {
+            if (drops[i] * config.segmentSize > window.innerHeight) {
+                drops[i] = 0;
+            }
         }
     }
 }

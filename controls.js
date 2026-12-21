@@ -171,10 +171,24 @@ function solidLinesButton() {
     restartMatrix();
 }
 
+function scanlinesButton() {
+    switch (config.scanlines) {
+        case true:
+            config.scanlines = false;
+            break;
+        case false:
+            config.scanlines = true;
+            break;
+    }
+    setButtons();
+    restartMatrix();
+}
+
 function setButtons() {
     const drawTypeButton = document.getElementById('drawType');
     const initialSweepButton = document.getElementById('initialSweep');
     const solidLinesButton = document.getElementById('solidLines');
+    const scanlinesButton = document.getElementById('scanlinesButton');
     //SPEED INPUT WAS ALREADY DECLARED
     //DRAWSIZE INPUT WAS ALREADY DECLARED
     //SEGMENTSIZE INPUT WAS ALREADY DECLARED
@@ -211,6 +225,14 @@ function setButtons() {
             solidLinesButton.innerHTML = '<span class="altText">' + 'Yes' + '</span>';
         } else {
             solidLinesButton.innerHTML = '<span class="altText" style ="color: rgb(255, 9, 0)">' + 'No' + '</span>';
+        }
+    }
+
+    if (scanlinesButton) {
+        if (config.scanlines === true) {
+            scanlinesButton.innerHTML = '<span class="altText">' + 'Yes' + '</span>';
+        } else {
+            scanlinesButton.innerHTML = '<span class="altText" style ="color: rgb(255, 9, 0)">' + 'No' + '</span>';
         }
     }
 
