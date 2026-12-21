@@ -25,7 +25,7 @@ const config = {
 
     initialSweep: true,
 
-    scanlines: true,
+    scanlines: false,
 
     //controls the DELAY so lower faster, higher slower
     speed: 50,

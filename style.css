@@ -285,7 +285,7 @@ p {
   font-size: 0.875rem;
 }
 
-.footer {
+.footer, .footer-nohighlight {
   font-family: 'Silkscreen', monospace;
   font-weight: 200;
   font-size: 0.6rem;
