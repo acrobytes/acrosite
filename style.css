@@ -36,9 +36,6 @@
 
 body {
   min-height: 100vh;
-  /*
-  background: rgba(0, 9, 255, 0.6);
-   */
   background: transparent;
   display: flex;
   align-items: center;
@@ -46,15 +43,6 @@ body {
   color: #181818;
   overflow: hidden;
 }
-
-/*body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background: radial-gradient(ellipse at center, transparent 100%, #181818);
-  pointer-events: none;
-  z-index: 0;
-}*/
 
 #card {
   position: relative;
@@ -64,7 +52,6 @@ body {
   align-items: center;
   gap: 12px;
   padding: 40px 48px;
-  /*background: rgba(255, 255, 255, 1);*/
   background: rgba(78, 85, 255, 0.4);
   background: color-mix(in srgb, var(--accent) 40%, transparent);
   backdrop-filter: blur(16px);
@@ -126,9 +113,6 @@ h1 {
   letter-spacing: -0.02em;
   color: rgba(255, 255, 255, 1);
   cursor:url(cursor-text16x16.png),auto;
-  /*
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 1);
-   */
 }
 
 .tagline {

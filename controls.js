@@ -141,7 +141,6 @@ function drawTypeButton() {
         setupText();
     }
     setButtons();
-    //cleanMatrix();
     restartMatrix();
 }
 
@@ -189,10 +188,6 @@ function setButtons() {
     const initialSweepButton = document.getElementById('initialSweep');
     const solidLinesButton = document.getElementById('solidLines');
     const scanlinesButton = document.getElementById('scanlinesButton');
-    //SPEED INPUT WAS ALREADY DECLARED
-    //DRAWSIZE INPUT WAS ALREADY DECLARED
-    //SEGMENTSIZE INPUT WAS ALREADY DECLARED
-    //MINFONTSIZE INPUT WAS ALREADY DECLARED
 
     if (drawTypeButton) {
         if (config.drawType >= 4) {
