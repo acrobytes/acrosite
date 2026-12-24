@@ -14,17 +14,17 @@ let drawSize = 30;
 let segmentSize = 30;
 let trailDrawSize = 29;
 
+//Smaller = faster
+let speed = 33;
+
 const config = {
     //1: TEXT
     //2: SQUARES
     //3: CIRCLE
     //random: PICKS RANDOMLY BETWEEN THE 3
-    drawType: 3,
+    drawType: 2,
 
-    //Smaller = faster
-    speed: 50,
-
-    letters: "ABCDEFGHIJKLMNOPQRSTUVabcdefghijklmnopqrstuv~`!@#$%^&*()_-+={[}]|:;<,>.?/123456789",
+    letterSet: "ABCDEFGHIJKLMNOPQRSTUVabcdefghijklmnopqrstuv~`!@#$%^&*()_-+={[}]|:;<,>.?/123456789",
 
     cursorType: "pen",
 
@@ -37,7 +37,7 @@ try { Object.assign(config, JSON.parse(localStorage.getItem('matrixConfig'))); }
 
 console.log(root.style.getPropertyValue('--accent').trim());
 
-config.letters = [...config.letters];
+config.letterSet = [...config.letterSet];
 
 let mouseX = 0;
 let mouseY = 0;
@@ -182,7 +182,7 @@ function draw() {
 
                 if (config.drawType === 1 || random === 1) {
                     ctx.font = ds + "px 'Silkscreen', monospace";
-                    let text = config.letters[Math.floor(Math.random() * config.letters.length)];
+                    let text = config.letterSet[Math.floor(Math.random() * config.letterSet.length)];
                     ctx.fillText(text, r * segmentSize, c * segmentSize);
                 } else if (config.drawType === 2 || random === 2) {
                     ctx.fillRect((r * segmentSize) - (ds / 2), (c * segmentSize) - ds, ds, ds);
@@ -208,4 +208,4 @@ function draw() {
 
 
 redrawSize();
-setInterval(draw, config.speed);
+setInterval(draw, speed);

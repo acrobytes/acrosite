@@ -22,25 +22,27 @@ const config = {
     initialSweep: true,
     scanlines: false,
 
-    speed: 50,
+    speed: 30,
 
-    isSolidLines: false,
+    isSolidLines: true,
 
-    drawSize: 30,
-    segmentSize: 30,
+    drawSize: 25,
+    segmentSize: 25,
 
     randomSegOffset: false,
     segOffsetMin: -1,
     segOffsetMax: 1,
 
-    minFontSize: 30,
-    maxFontSize: 30,
+    minFontSize: 25,
+    maxFontSize: 25,
     
     font: "\"Silkscreen\", monospace",
 
+    letterSet: "ABCDEFGHIJKLMNOPQRSTUVabcdefghijklmnopqrstuv~`!@#$%^&*()_-+={[}]|:;<,>.?/123456789",
+
     color: "#0009ff",
-    backgroundColor: "rgba(0, 0, 0, 1)",
-    flashColor: "rgba(0, 9, 255, 1)",
+    backgroundColor: "#000000",
+    flashColor: "#0009ff",
 }
 
 //===============================da code===============================//
@@ -80,6 +82,8 @@ function resize() {
     root.style.background = config.color;
 
     root.style.setProperty('--accent', config.color);
+    root.style.setProperty('--background-color', config.backgroundColor);
+    console.log("brudda" + root.style.getPropertyValue('--background-color'));
     root.style.setProperty('--height', canvas.height / 2 + "px");
 }
 resize();
@@ -95,15 +99,14 @@ function restartMatrix() {
     cleanMatrix();
 }
 
-var letters = "";
+/*var letters = "";
 function setupText() {
     if (config.drawType === 1) {
-        letters = "ABCDEFGHIJKLMNOPQRSTUVabcdefghijklmnopqrstuv~`!@#$%^&*()_-+={[}]|:;<,>.?/123456789"
-        letters = [...letters];
+        letters = [...config.letterSet];
     }
 }
 
-setupText();
+setupText();*/
 
 function draw() {
     ctx.globalAlpha = 2.5 / (window.innerHeight / config.segmentSize);
@@ -133,7 +136,7 @@ function draw() {
         if (config.drawType === 1) { //TEXT
             let randomSize = Math.floor(Math.random() * (config.maxFontSize - config.minFontSize + 1)) + config.minFontSize;
             ctx.font = randomSize + "px " + config.font;
-            let text = letters[Math.floor(Math.random() * letters.length)];
+            let text = config.letterSet[Math.floor(Math.random() * config.letterSet.length)];
             ctx.fillText(text, xPad + i * xSegmentSize, drops[i] * config.segmentSize);
         } else if (config.drawType === 3) { //CIRCLES
             ctx.beginPath();

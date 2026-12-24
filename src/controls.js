@@ -140,10 +140,30 @@ if (backgroundColorInput) {
     })
 }
 
+const letterSetInput = document.getElementById('letterSetInput');
+if (letterSetInput) {
+    letterSetInput.addEventListener('change', () => {
+        if (letterSetInput.value.trim() !== "") {
+            config.letterSet = letterSetInput.value.trim();
+        } else {
+            config.letterSet = "ABCDEFGHIJKLMNOPQRSTUVabcdefghijklmnopqrstuv~`!@#$%^&*()_-+={[}]|:;<,>.?/123456789";
+            letterSetInput.value = "Default";
+            letterSetInput.style.color = 'rgb(255, 9, 0)';
+            setTimeout(() => {
+                letterSetInput.style.color = 'rgb(0, 255, 9)';
+            }, 200);
+        }
+        if (config.drawType === 1) {
+            setButtons();
+            restartMatrix();
+        }
+    })
+}
+
 function drawTypeButton() {
     config.drawType += 1;
     if (config.drawType === 1) {
-        setupText();
+        //setupText();
     }
     setButtons();
     restartMatrix();
@@ -197,7 +217,7 @@ function setButtons() {
     if (drawTypeButton) {
         if (config.drawType >= 4) {
             config.drawType = 1;
-            setupText();
+            //setupText();
         }
         switch (config.drawType) {
             case 1:
@@ -262,6 +282,14 @@ function setButtons() {
 
     if (backgroundColorInput) {
         backgroundColorInput.value = config.backgroundColor;
+    }
+
+    if (letterSetInput) {
+        if (config.letterSet === "ABCDEFGHIJKLMNOPQRSTUVabcdefghijklmnopqrstuv~`!@#$%^&*()_-+={[}]|:;<,>.?/123456789") {
+            letterSetInput.value = "Default";
+        } else {
+            letterSetInput.value = config.letterSet;
+        }
     }
     localStorage.setItem('matrixConfig', JSON.stringify(config));
 }

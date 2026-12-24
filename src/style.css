@@ -8,13 +8,14 @@
     margin: 0;
   }
   --accent: #0009ff;
+  --background-color: 'white';
   --height: 250px;
 }
 
 ::selection {
   background: rgba(0, 9, 255, 0.4);
   background: var(--accent);
-  color: white;
+  color: var(--background-color);
 }
 
 .silkscreen-regular {
@@ -43,7 +44,6 @@ body {
   align-items: center;
   justify-content: center;
   color: #181818;
-  overflow: hidden;
 }
 
 #card {
