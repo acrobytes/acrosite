@@ -8,11 +8,13 @@
     margin: 0;
   }
   --accent: #0009ff;
+  --height: 250px;
 }
 
 ::selection {
-  background: rgba(24, 24, 24, 0.4);
-  color: rgba(255, 255, 255, 0.8);
+  background: rgba(0, 9, 255, 0.4);
+  background: var(--accent);
+  color: white;
 }
 
 .silkscreen-regular {
@@ -64,8 +66,8 @@ body {
 
   text-align: center;
   opacity: 0;
-  transform: translateY(16px);
-  animation: fadeUp 0.7s ease 0.2s forwards;
+  transform: translateY(var(--height));
+  animation: fadeUp 0.2s ease 0.2s forwards;
 }
 
 #card:hover {
@@ -85,17 +87,10 @@ body {
   background-color: black;
 }
 
-@keyframes fadeUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .avatar {
   width: 100px;
   height: 100px;
-  border-radius: 50%;
+  border-radius: 27px;
   object-fit: cover;
   border: 2px solid rgba(255, 255, 255, 0.4);
   margin-bottom: 4px;
@@ -201,6 +196,15 @@ input {
   cursor: url("assets/cursor-text16x16.png"),auto;
 }
 
+input:hover {
+  background: rgba(0, 0, 0, 0.075);
+  border: 1px solid rgba(255, 255, 255, 1);
+}
+
+label {
+  cursor: url("assets/cursor.png"),auto;
+}
+
 .altText {
   font-size: 0.875rem;
   font-family: 'JetBrains Mono', monospace;
@@ -215,11 +219,6 @@ input {
   color: rgb(0, 255, 9);
   margin-left: 0.4em;
   color: rgba(255, 255, 255, 0.4);
-}
-
-input:hover {
-  background: rgba(0, 0, 0, 0.075);
-  border: 1px solid rgba(255, 255, 255, 1);
 }
 
 canvas {display: block;}
@@ -247,6 +246,8 @@ canvas{
   display: flex;
   justify-content: space-between;
   align-items: center;
+
+  min-width: 450px;
 }
 
 .option-holder:hover {
@@ -262,7 +263,7 @@ canvas{
   cursor:url(assets/cursor-click.png),auto;
 }
 
-p {
+p, label {
   color: white;
   font-family: 'Silkscreen', monospace;
   font-weight: 500;
@@ -296,4 +297,11 @@ hr {
 a {
   display: block;
   text-align: center;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

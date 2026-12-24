@@ -18,65 +18,65 @@
 <body id="body">
   <canvas width="2516" height="1255"></canvas>
   <div id="alert">
-    <p>Press key 'H' to unhide</p>
+    <p>Press key 'H' or 'ESCAPE' to unhide</p>
   </div>
   <div id="card">
 
     <h1>Customize the Matrix</h1>
-    <p class="hint">Press 'H' to toggle UI</p>
+    <p class="hint">Press 'H' or 'ESCAPE' to toggle UI</p>
 
     <div class="option-holder-hover" onclick="initialSweepButton()">
       <p>Initial Sweep: </p>
-      <p id="initialSweep">js error</p>
+      <p id="initialSweep">js error (are you blocking scripts?)</p>
     </div>
 
     <div class="option-holder-hover" onclick="drawTypeButton()">
       <p>Draw Type: </p>
-      <p id="drawType">js error</p>
+      <p id="drawType">js error (are you blocking scripts?)</p>
     </div>
 
     <div class="option-holder-hover" onclick="solidLinesButton()">
       <p>Solid Lines: </p>
-      <p id="solidLines">js error</p>
+      <p id="solidLines">js error (are you blocking scripts?)</p>
     </div>
 
     <div class="option-holder-hover" onclick="scanlinesButton()">
       <p>Scanlines Mode: </p>
-      <p id="scanlinesButton">js error</p>
+      <p id="scanlinesButton">js error (are you blocking scripts?)</p>
     </div>
 
     <div class="option-holder">
-      <p>Speed<span class="hint">(Smaller, faster)</span>:</p>
+      <label for="speedInput">Speed<span class="hint">(Smaller, faster)</span>:</label>
       <input type="number" inputmode="numeric" pattern="[0-9]*" id="speedInput">
     </div>
 
     <div class="option-holder">
-      <p>Draw Size:</p>
+      <label for="drawSizeInput">Draw Size:</label>
       <input type="number" inputmode="numeric" pattern="[0-9]*" id="drawSizeInput">
     </div>
 
     <div class="option-holder">
-      <p>Segment Size: </p>
+      <label for="segSizeInput">Segment Size: </label>
       <input type="number" inputmode="numeric" pattern="[0-9]*" id="segSizeInput">
     </div>
 
     <div class="option-holder">
-      <p>Minimum Font Size: </p>
-      <input type="number" inputmode="numeric" pattern="[0-9]*" id="minFontSizeInput">
-    </div>
-
-    <div class="option-holder">
-      <p>Maximum Font Size: </p>
+      <label for="maxFontSizeInput">Maximum Font Size: </label>
       <input type="number" inputmode="numeric" pattern="[0-9]*" id="maxFontSizeInput">
     </div>
 
     <div class="option-holder">
-      <p>Draw Color <span class="hint">(Any valid format)</span>:</p>
+      <label for="minFontSizeInput">Minimum Font Size: </label>
+      <input type="number" inputmode="numeric" pattern="[0-9]*" id="minFontSizeInput">
+    </div>
+
+    <div class="option-holder">
+      <label for="colorInput">Draw Color <span class="hint">(Any valid format)</span>:</label>
       <input type="text" id="colorInput">
     </div>
 
     <div class="option-holder">
-      <p>Background Color <span class="hint">(Any valid format)</span>:</p>
+      <label for="backgroundColorInput">Background Color <span class="hint">(Any valid format)</span>:</label>
       <input type="text" id="backgroundColorInput">
     </div>
 

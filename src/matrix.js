@@ -80,6 +80,7 @@ function resize() {
     root.style.background = config.color;
 
     root.style.setProperty('--accent', config.color);
+    root.style.setProperty('--height', canvas.height / 2 + "px");
 }
 resize();
 
@@ -111,8 +112,6 @@ function draw() {
     ctx.globalAlpha = 1;
 
     for (let i = 0; i < drops.length; i++) {
-        let randomSize = Math.floor(Math.random() * (config.maxFontSize - config.minFontSize + 1)) + config.minFontSize;
-
         if (config.isSolidLines === false) {
             if (Math.floor(Math.random() * (2)) === 1) {
                 ctx.fillStyle = 'rgba(0, 0, 0, 0)';
@@ -132,10 +131,10 @@ function draw() {
         }
 
         if (config.drawType === 1) { //TEXT
+            let randomSize = Math.floor(Math.random() * (config.maxFontSize - config.minFontSize + 1)) + config.minFontSize;
             ctx.font = randomSize + "px " + config.font;
             let text = letters[Math.floor(Math.random() * letters.length)];
             ctx.fillText(text, xPad + i * xSegmentSize, drops[i] * config.segmentSize);
-
         } else if (config.drawType === 3) { //CIRCLES
             ctx.beginPath();
             ctx.arc(xPad + i * xSegmentSize + offset, drops[i] * config.segmentSize + offset, config.drawSize / 2, 0, 2 * Math.PI);
@@ -146,8 +145,22 @@ function draw() {
 
         drops[i]++;
         if (config.scanlines === false) {
-            if (drops[i] * config.segmentSize > window.innerHeight && Math.random() > 0.95) {
-                drops[i] = 0;
+            if (config.segmentSize > 20) {
+                if (drops[i] * config.segmentSize > window.innerHeight && Math.random() > 0.95) {
+                    drops[i] = 0;
+                }
+            } else if (config.segmentSize > 5) {
+                if (drops[i] * config.segmentSize > window.innerHeight && Math.random() > 0.97) {
+                    drops[i] = 0;
+                }
+            } else if (config.segmentSize > 3) {
+                if (drops[i] * config.segmentSize > window.innerHeight && Math.random() > 0.99) {
+                    drops[i] = 0;
+                }
+            } else {
+                if (drops[i] * config.segmentSize > window.innerHeight && Math.random() > 0.999) {
+                    drops[i] = 0;
+                }
             }
         } else {
             if (drops[i] * config.segmentSize > window.innerHeight) {

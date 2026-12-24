@@ -9,6 +9,11 @@ window.addEventListener('keydown', (e) => {
         editorVisible = !editorVisible;
         card.style.visibility = editorVisible ? 'visible' : 'hidden';
         if (!editorVisible) document.activeElement.blur();
+    } else if (e.key.toLowerCase() === "escape") {
+        if (editorVisible === false) {
+            editorVisible = true;
+            card.style.visibility = 'visible';
+        }
     } else if (!editorVisible && e.key.length === 1){
         alert.style.visibility = 'visible';
         setTimeout(() => {alert.style.visibility = 'hidden';}, 1500);
