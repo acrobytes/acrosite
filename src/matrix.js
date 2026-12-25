@@ -83,7 +83,6 @@ function resize() {
 
     root.style.setProperty('--accent', config.color);
     root.style.setProperty('--background-color', config.backgroundColor);
-    console.log("brudda" + root.style.getPropertyValue('--background-color'));
     root.style.setProperty('--height', canvas.height / 2 + "px");
 }
 resize();
@@ -109,7 +108,7 @@ function setupText() {
 setupText();*/
 
 function draw() {
-    ctx.globalAlpha = 2.5 / (window.innerHeight / config.segmentSize);
+    ctx.globalAlpha = 2.5 / (window.innerHeight / config.segmentSize); //2.5
     ctx.fillStyle = config.backgroundColor;
     ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
     ctx.globalAlpha = 1;
