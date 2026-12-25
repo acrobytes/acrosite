@@ -45,7 +45,7 @@ if (drawSizeInput) {
     });
     drawSizeInput.addEventListener('change', () => {
         const n = Number(drawSizeInput.value);
-        if (!n) {
+        if (!n || n < MIN) {
             drawSizeInput.value = config.drawSize;
         } else {
             config.drawSize = n;
@@ -62,27 +62,10 @@ if (segSizeInput) {
     });
     segSizeInput.addEventListener('change', () => {
         const n = Number(segSizeInput.value);
-        if (!n) {
+        if (!n || n < MIN) {
             segSizeInput.value = config.segmentSize;
         } else {
             config.segmentSize = n;
-            setButtons();
-            restartMatrix();
-        }
-    })
-}
-
-const minFontSizeInput = document.getElementById('minFontSizeInput');
-if (minFontSizeInput) {
-    minFontSizeInput.addEventListener('input', () => {
-        minFontSizeInput.value = minFontSizeInput.value.replace(/[^0-9]/g, '');
-    });
-    minFontSizeInput.addEventListener('change', () => {
-        const n = Number(minFontSizeInput.value);
-        if (!n || n > config.maxFontSize) {
-            minFontSizeInput.value = config.minFontSize;
-        } else {
-            config.minFontSize = n;
             setButtons();
             restartMatrix();
         }
@@ -96,10 +79,27 @@ if (maxFontSizeInput) {
     });
     maxFontSizeInput.addEventListener('change', () => {
         const n = Number(maxFontSizeInput.value);
-        if (!n || n < config.minFontSize) {
+        if (!n || n < config.minFontSize || n < MIN) {
             maxFontSizeInput.value = config.maxFontSize;
         } else {
             config.maxFontSize = n;
+            setButtons();
+            restartMatrix();
+        }
+    })
+}
+
+const minFontSizeInput = document.getElementById('minFontSizeInput');
+if (minFontSizeInput) {
+    minFontSizeInput.addEventListener('input', () => {
+        minFontSizeInput.value = minFontSizeInput.value.replace(/[^0-9]/g, '');
+    });
+    minFontSizeInput.addEventListener('change', () => {
+        const n = Number(minFontSizeInput.value);
+        if (!n || n > config.maxFontSize || n < MIN) {
+            minFontSizeInput.value = config.minFontSize;
+        } else {
+            config.minFontSize = n;
             setButtons();
             restartMatrix();
         }

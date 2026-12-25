@@ -44,6 +44,7 @@ body {
   align-items: center;
   justify-content: center;
   color: #181818;
+  flex-direction: column;
 }
 
 #card {
@@ -297,6 +298,11 @@ hr {
 a {
   display: block;
   text-align: center;
+}
+
+.spacer {
+  height: auto;
+  min-height: 20px;
 }
 
 @keyframes fadeUp {

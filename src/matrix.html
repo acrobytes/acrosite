@@ -20,7 +20,9 @@
   <div id="alert">
     <p>Press key 'H' or 'ESCAPE' to unhide</p>
   </div>
+  <div class="spacer"></div>
   <div id="card">
+
 
     <h1>Customize the Matrix</h1>
     <p class="hint">Press 'H' or 'ESCAPE' to toggle UI</p>
@@ -67,7 +69,7 @@
 
     <div class="option-holder">
       <label for="minFontSizeInput">Minimum Font Size: </label>
-      <input type="number" inputmode="numeric" pattern="[0-9]*" id="minFontSizeInput">
+      <input type="number" inputmode="numeric" pattern="[0-9]*" id="minFontSizeInput" min="4">
     </div>
 
     <div class="option-holder">
@@ -90,6 +92,7 @@
     </div>
 
   </div>
+  <div class="spacer"></div>
   <script src="matrix.js"></script>
   <script src="controls.js"></script>
 </body>

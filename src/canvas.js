@@ -77,6 +77,7 @@ document.addEventListener('keydown', (e) => {
         if (card.style.visibility === "hidden") {
             card.style.visibility = "visible";
             document.getElementById('canvas-popup').style.visibility = "visible";
+            body.style.cursor = "url(\'assets/cursor.png\'),auto";
             cardVisible = true;
             mouseDown = false;
         } else {

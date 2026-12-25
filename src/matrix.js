@@ -5,13 +5,15 @@
 //----------------------------------------------------------------------------------------//
 
 //===============================CONFIG===============================//
-var canvas = document.querySelector('canvas'),
+let canvas = document.querySelector('canvas'),
     ctx = canvas.getContext('2d');
 const dpr = window.devicePixelRatio || 1;
 
 const root = document.documentElement;
 
-var editorVisible = true;
+let editorVisible = true;
+
+const MIN = 4;
 
 const config = {
     //1: draws text. (selected at line 88-94
@@ -56,10 +58,12 @@ function setSpeed(ms) {
     timer = setInterval(draw, config.speed);
 }
 
-var columns = 0;
-var drops = [];
+let columns = 0;
+let drops = [];
 
-var xPad = 0;
+let xPad = 0;
+
+let trail = [];
 
 try { Object.assign(config, JSON.parse(localStorage.getItem('matrixConfig'))); } catch {}
 
@@ -77,6 +81,8 @@ function resize() {
         while (drops.length < columns) drops.push(-Math.floor(Math.random() * 30));
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    trail.length = 0;
 
     ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
     root.style.background = config.color;
@@ -108,10 +114,10 @@ function setupText() {
 setupText();*/
 
 function draw() {
-    ctx.globalAlpha = 2.5 / (window.innerHeight / config.segmentSize); //2.5
+    const fade = 2.5 / (window.innerHeight / config.segmentSize);
+    ctx.globalAlpha = 1;
     ctx.fillStyle = config.backgroundColor;
     ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
-    ctx.globalAlpha = 1;
 
     for (let i = 0; i < drops.length; i++) {
         if (config.isSolidLines === false) {
@@ -132,17 +138,15 @@ function draw() {
             xSegmentSize = config.segmentSize;
         }
 
-        if (config.drawType === 1) { //TEXT
-            let randomSize = Math.floor(Math.random() * (config.maxFontSize - config.minFontSize + 1)) + config.minFontSize;
-            ctx.font = randomSize + "px " + config.font;
-            let text = config.letterSet[Math.floor(Math.random() * config.letterSet.length)];
-            ctx.fillText(text, xPad + i * xSegmentSize, drops[i] * config.segmentSize);
-        } else if (config.drawType === 3) { //CIRCLES
-            ctx.beginPath();
-            ctx.arc(xPad + i * xSegmentSize + offset, drops[i] * config.segmentSize + offset, config.drawSize / 2, 0, 2 * Math.PI);
-            ctx.fill();
-        } else { //SQUARES
-            ctx.fillRect(xPad + i * xSegmentSize + offset, drops[i] * config.segmentSize + offset, config.drawSize, config.drawSize);
+        if (ctx.fillStyle !== 'rgba(0, 0, 0, 0)') { // keeps isSolidLines gaps
+            trail.push({
+                x: xPad + i * xSegmentSize,
+                y: drops[i] * config.segmentSize,
+                char: config.letterSet[Math.floor(Math.random() * config.letterSet.length)],
+                size: Math.floor(Math.random() * (config.maxFontSize - config.minFontSize + 1)) + config.minFontSize,
+                alpha: 1,
+                offset
+            });
         }
 
         drops[i]++;
@@ -170,6 +174,23 @@ function draw() {
             }
         }
     }
+    ctx.fillStyle = config.color;
+    for (const t of trail) {
+        ctx.globalAlpha = t.alpha;
+        if (config.drawType === 1) {
+            ctx.font = t.size + "px " + config.font;
+            ctx.fillText(t.char, t.x, t.y);
+        } else if (config.drawType === 3) {
+            ctx.beginPath();
+            ctx.arc(t.x + t.offset, t.y + t.offset, config.drawSize / 2, 0, 2 * Math.PI);
+            ctx.fill();
+        } else {
+            ctx.fillRect(t.x + t.offset, t.y + t.offset, config.drawSize, config.drawSize);
+        }
+        t.alpha *= 1 - fade;
+    }
+    ctx.globalAlpha = 1;
+    trail = trail.filter(t => t.alpha > 0.02);
 }
 
 let timer = setInterval(draw, config.speed);
